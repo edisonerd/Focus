@@ -1,0 +1,16 @@
+# Build output
+build/
+dist/
+/Focus.app/
+
+# Environments & caches
+.venv/
+__pycache__/
+*.pyc
+
+# macOS
+.DS_Store
+
+# Release artifacts (attach to GitHub Releases instead)
+Focus-beta.zip
+*.zip
