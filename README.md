@@ -1,8 +1,12 @@
 # Focus
 
-### [⬇️ Download Focus Beta (.zip)](https://github.com/edisonjiang709-cloud/Focus/releases/latest/download/Focus-beta.zip)
+## Quick Install (macOS)
 
-Other versions: [Releases page](https://github.com/edisonjiang709-cloud/Focus/releases). Install steps are [below](#install-testers).
+Run this in Terminal to download the `v0.1.0-beta` archive, install `Focus.app` to `/Applications`, and clear the macOS quarantine flag:
+
+```sh
+/bin/bash -c "$(curl -fsSL [https://raw.githubusercontent.com/edisonerd/Focus/main/install.sh](https://raw.githubusercontent.com/edisonerd/Focus/main/install.sh))"
+```
 
 A lightweight, **100% offline** macOS menu-bar utility that checks whether your screen matches the focus goal you declared. It uses a small local vision-language model (via Ollama) so nothing ever leaves your Mac.
 
@@ -12,18 +16,6 @@ A lightweight, **100% offline** macOS menu-bar utility that checks whether your 
 - **Gentle nudges** — a two-strike rule, adaptive polling, and automatic mid-session breaks for long sessions.
 
 > Beta: unsigned and not notarized. Apple Silicon or Intel Mac running a recent macOS.
-
-## Install (testers)
-
-1. [Download Focus-beta.zip](https://github.com/edisonjiang709-cloud/Focus/releases/latest/download/Focus-beta.zip).
-2. Double-click the zip to extract **Focus.app**.
-3. Drag **Focus.app** into **Applications**.
-4. Open it with **right-click → Open** (then **Open**), or go to **System Settings → Privacy & Security** and click **Open Anyway**.
-5. Still blocked? Run this in Terminal, then open it again:
-
-   ```sh
-   xattr -rd com.apple.quarantine /Applications/Focus.app
-   ```
 
 ## First launch
 
