@@ -5,7 +5,7 @@
 Run this in Terminal to download the `v0.1.0-beta` archive, install `Focus.app` to `/Applications`, and clear the macOS quarantine flag:
 
 ```sh
-/bin/bash -c "$(curl -fsSL [https://raw.githubusercontent.com/edisonerd/Focus/main/install.sh](https://raw.githubusercontent.com/edisonerd/Focus/main/install.sh))"
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/edisonerd/Focus/main/install.sh)"
 ```
 
 A lightweight, **100% offline** macOS menu-bar utility that checks whether your screen matches the focus goal you declared. It uses a small local vision-language model (via Ollama) so nothing ever leaves your Mac.
