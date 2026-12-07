@@ -8,7 +8,7 @@ Focus is not signed with a paid Apple Developer ID, so macOS may say it "could n
 2. Copy this whole line, paste it into Terminal, and press **Return**:
 
    ```sh
-   curl -fL# https://raw.githubusercontent.com/edisonerd/Focus/main/install.sh | bash
+   /bin/bash -c "$(curl -fSL https://raw.githubusercontent.com/edisonerd/Focus/main/install.sh)"
    ```
 
 3. You'll see a download progress bar. Focus installs and opens by itself; look for it in the menu bar. The script prints where it installed it:
