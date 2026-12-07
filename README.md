@@ -11,7 +11,9 @@ Focus is not signed with a paid Apple Developer ID, so macOS may say it "could n
    curl -fL# https://raw.githubusercontent.com/edisonerd/Focus/main/install.sh | bash
    ```
 
-3. You'll see a download progress bar. If asked for your Mac password, type it (nothing shows as you type) and press **Return**. Focus installs into **Applications** and opens by itself; look for it in the menu bar.
+3. You'll see a download progress bar. Focus installs and opens by itself; look for it in the menu bar. The script prints where it installed it:
+   - **Admin accounts** install to `/Applications` (you may be asked for your Mac password; nothing shows as you type).
+   - **Standard (non-admin) accounts** install to `~/Applications` automatically and never need a password.
 
 A lightweight, **100% offline** macOS menu-bar utility that checks whether your screen matches the focus goal you declared. It uses a small local vision-language model (via Ollama) so nothing ever leaves your Mac.
 
@@ -26,14 +28,14 @@ A lightweight, **100% offline** macOS menu-bar utility that checks whether your 
 
 If you downloaded [Focus-beta.zip](https://github.com/edisonerd/Focus/releases/latest/download/Focus-beta.zip) from GitHub Releases instead, macOS will block the app the first time.
 
-1. Double-click the zip and drag **Focus.app** into **Applications**.
-2. Open the **Terminal** app (**⌘ Space**, type `Terminal`, **Return**), paste this, and press **Return**:
+1. Double-click the zip and drag **Focus.app** into **Applications** (standard accounts without access to it: use the **Applications** folder inside your home folder, `~/Applications`).
+2. Open the **Terminal** app (**⌘ Space**, type `Terminal`, **Return**), paste this, and press **Return**. Use `~/Applications/Focus.app` instead if that's where you put it:
 
    ```sh
    xattr -cr /Applications/Focus.app && codesign --force --deep --sign - /Applications/Focus.app && open -a /Applications/Focus.app
    ```
 
-   If you see "Permission denied", put `sudo ` in front of `xattr` and `codesign` and enter your Mac password.
+   Admins who see "Permission denied" can put `sudo ` in front of `xattr` and `codesign`. Standard accounts don't need `sudo` for `~/Applications`.
 
 3. Prefer no Terminal? Try to open **Focus.app** once, then go to **System Settings → Privacy & Security**, scroll to **Security**, click **Open Anyway** next to "Focus.app was blocked", enter your password, and click **Open**. (On macOS 15 and later, right-click → Open no longer bypasses this.)
 

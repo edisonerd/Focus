@@ -5,17 +5,32 @@ REPO="edisonerd/Focus"
 TAG="v0.1.0-beta"
 ZIP_NAME="Focus-beta.zip"
 APP_NAME="Focus.app"
-DEST_DIR="/Applications"
-DEST_APP="${DEST_DIR}/${APP_NAME}"
 
 if [[ "$(uname -s)" != "Darwin" ]]; then
   echo "Error: Focus is a macOS application and requires macOS." >&2
   exit 1
 fi
 
-# Run a command normally; if that fails (e.g. no write access), retry with sudo.
+# Admins (or anyone who can write to /Applications) install system-wide;
+# Standard users install to ~/Applications so sudo is never needed.
+IS_ADMIN=0
+id -Gn | grep -qw admin && IS_ADMIN=1
+if [[ -w "/Applications" || "$IS_ADMIN" == 1 ]]; then
+  DEST_DIR="/Applications"
+else
+  DEST_DIR="${HOME}/Applications"
+  mkdir -p "$DEST_DIR"
+  echo "Standard (non-admin) account detected: installing to ${DEST_DIR}."
+fi
+DEST_APP="${DEST_DIR}/${APP_NAME}"
+
+# Run a command normally; only admins retry with sudo if that fails.
 run() {
   "$@" 2>/dev/null && return 0
+  if [[ "$IS_ADMIN" != 1 ]]; then
+    echo "Error: could not run: $*" >&2
+    return 1
+  fi
   echo "Admin permission needed: enter your Mac password if asked (nothing shows as you type)."
   sudo "$@"
 }
