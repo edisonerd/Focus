@@ -13,6 +13,13 @@ if [[ "$(uname -s)" != "Darwin" ]]; then
   exit 1
 fi
 
+# Run a command normally; if that fails (e.g. no write access), retry with sudo.
+run() {
+  "$@" 2>/dev/null && return 0
+  echo "Admin permission needed: enter your Mac password if asked (nothing shows as you type)."
+  sudo "$@"
+}
+
 TMP_DIR="$(mktemp -d)"
 cleanup() {
   rm -rf "$TMP_DIR"
@@ -25,7 +32,10 @@ EXTRACT_DIR="${TMP_DIR}/extracted"
 mkdir -p "$EXTRACT_DIR"
 
 echo "Downloading ${ZIP_NAME} (${TAG}) from ${REPO}..."
-curl -fsSL "$DOWNLOAD_URL" -o "$ZIP_PATH"
+if ! curl -fL# "$DOWNLOAD_URL" -o "$ZIP_PATH"; then
+  echo "Error: download failed. Check your internet connection and try again." >&2
+  exit 1
+fi
 
 echo "Extracting archive..."
 ditto -x -k "$ZIP_PATH" "$EXTRACT_DIR"
@@ -38,18 +48,13 @@ fi
 
 echo "Installing ${APP_NAME} to ${DEST_APP}..."
 if [[ -e "$DEST_APP" ]]; then
-  rm -rf "$DEST_APP"
+  run rm -rf "$DEST_APP"
 fi
+run mv "$FOUND_APP" "$DEST_APP"
 
-if ! mv "$FOUND_APP" "$DEST_APP" 2>/dev/null; then
-  echo "Admin permission required to write to ${DEST_DIR}..."
-  sudo mkdir -p "$DEST_DIR"
-  sudo rm -rf "$DEST_APP"
-  sudo mv "$FOUND_APP" "$DEST_APP"
-fi
+echo "Preparing ${APP_NAME} for macOS (clearing quarantine, ad-hoc signing)..."
+run xattr -cr "$DEST_APP"
+run codesign --force --deep --sign - "$DEST_APP"
 
-echo "Removing macOS quarantine attribute..."
-xattr -rd com.apple.quarantine "$DEST_APP" 2>/dev/null || sudo xattr -rd com.apple.quarantine "$DEST_APP"
-
-echo "Installed ${APP_NAME} successfully at ${DEST_APP}."
-echo "Open it from Applications or run: open -a Focus"
+echo "Installed ${APP_NAME} successfully at ${DEST_APP}. Launching..."
+open -a "$DEST_APP"
