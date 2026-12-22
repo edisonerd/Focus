@@ -48,7 +48,8 @@ If you downloaded [Focus-beta.zip](https://github.com/edisonerd/Focus/releases/l
 
 ## Reporting bugs
 
-Found a bug? [Open a GitHub Issue](https://github.com/edisonjiang709-cloud/Focus/issues/new) with your macOS version, what you expected, and what happened.
+Found a bug or wanted to leave feedback?
+https://docs.google.com/forms/d/e/1FAIpQLScdfduIteOnHqZgY9trnRHpAZ_nND4Vu7D6oAjZfAI2t2XYYQ/viewform
 
 ## Development
 
